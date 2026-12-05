@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sastik Promoters and Builders | Residential Apartments, Villas & Plots</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; color: #222222; }
+    .bg-brand { background-color: #F36F21; }
+    .bg-brand-dark { background-color: #D95B12; }
+    .text-brand { color: #F36F21; }
+    .border-brand { border-color: #F36F21; }
+    .hero-slide { transition: opacity 0.8s ease-in-out; }
+  </style>
+</head>
+<body class="bg-white">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-[#1C1C1C] text-gray-300 text-xs py-2 hidden md:block">
+    <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
+      <div class="flex items-center space-x-6">
+        <span>ISO 9001:2015 Certified Builder</span>
+        <span>|</span>
+        <span>100% RERA & DTCP Approved Projects</span>
+      </div>
+      <div class="flex items-center space-x-5">
+        <a href="tel:+919876543210" class="hover:text-white font-medium">📞 +91 98765 43210</a>
+        <a href="/admin" class="text-gray-400 hover:text-white">Admin Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navbar (Casagrand Clean White Style) -->
+  <header class="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-brand text-white font-extrabold text-xl flex items-center justify-center rounded">
+          S
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xl font-extrabold tracking-tight text-[#1C1C1C] leading-none">SASTIK</span>
+          <span class="text-[10px] font-semibold tracking-[0.2em] text-brand uppercase mt-0.5">Promoters & Builders</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-gray-700">
+        <a href="#projects" onclick="quickFilter('Apartments')" class="hover:text-brand transition">Apartments</a>
+        <a href="#projects" onclick="quickFilter('Villas')" class="hover:text-brand transition">Villas</a>
+        <a href="#projects" onclick="quickFilter('Plots')" class="hover:text-brand transition">Plots</a>
+        <a href="#about" class="hover:text-brand transition">About Us</a>
+        <a href="#contact" class="hover:text-brand transition">Contact</a>
+      </nav>
+
+      <!-- CTA Button -->
+      <div class="flex items-center gap-3">
+        <button onclick="openEnquiryModal('General Enquiry')" class="bg-brand hover:bg-brand-dark text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded shadow transition">
+          ENQUIRE NOW
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Width Hero Banner Slider -->
+  <section class="relative h-[520px] md:h-[600px] bg-black overflow-hidden">
+    <!-- Slide 1 -->
+    <div class="hero-slide absolute inset-0 opacity-100" data-slide="0">
+      <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1920&q=80" alt="Luxury Apartments" class="w-full h-full object-cover opacity-70" />
+      <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent flex items-center">
+        <div class="max-w-7xl mx-auto px-6 w-full text-white -mt-12">
+          <span class="bg-brand text-white text-xs font-bold px-3 py-1 uppercase tracking-wider rounded-sm">New Launch</span>
+          <h1 class="text-3xl md:text-5xl font-bold mt-4 max-w-2xl leading-tight">
+            Building Aspirations.<br>Delivering Landmarks.
+          </h1>
+          <p class="mt-3 text-gray-200 text-sm md:text-base max-w-xl">
+            Explore premium 2, 3 & 4 BHK Apartments, Independent Villas, and DTCP Approved Plots across Tamil Nadu.
+          </p>
+          <a href="#projects" class="inline-block mt-6 bg-white text-[#1C1C1C] hover:bg-brand hover:text-white font-semibold text-xs uppercase tracking-wider px-6 py-3 rounded transition">
+            Explore Projects →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hero-slide absolute inset-0 opacity-0 pointer-events-none" data-slide="1">
+      <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1920&q=80" alt="Luxury Villas" class="w-full h-full object-cover opacity-70" />
+      <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent flex items-center">
+        <div class="max-w-7xl mx-auto px-6 w-full text-white -mt-12">
+          <span class="bg-brand text-white text-xs font-bold px-3 py-1 uppercase tracking-wider rounded-sm">Ready to Move</span>
+          <h1 class="text-3xl md:text-5xl font-bold mt-4 max-w-2xl leading-tight">
+            Signature Gated<br>Villa Communities
+          </h1>
+          <p class="mt-3 text-gray-200 text-sm md:text-base max-w-xl">
+            Spacious private lawns, 40+ lifestyle amenities, and 100% Vaastu-compliant architecture designed for modern families.
+          </p>
+          <button onclick="openEnquiryModal('Villa Communities')" class="inline-block mt-6 bg-brand text-white hover:bg-brand-dark font-semibold text-xs uppercase tracking-wider px-6 py-3 rounded transition">
+            Book a Site Visit →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider Dots -->
+    <div class="absolute bottom-24 left-1/2 -translate-x-1/2 flex gap-2 z-20">
+      <button onclick="goToSlide(0)" class="w-8 h-1.5 rounded-full bg-brand" id="dot-0"></button>
+      <button onclick="goToSlide(1)" class="w-8 h-1.5 rounded-full bg-white/50" id="dot-1"></button>
+    </div>
+  </section>
+
+  <!-- Casagrand-Style Floating Tabbed Search Bar -->
+  <section class="relative z-30 -mt-16 max-w-5xl mx-auto px-4">
+    <div class="bg-white rounded-lg shadow-xl border border-gray-100 overflow-hidden">
+      <!-- Category Tabs -->
+      <div class="flex border-b border-gray-200 bg-gray-50 text-xs sm:text-sm font-semibold">
+        <button onclick="setSearchTab('All', this)" class="search-tab px-6 py-3.5 bg-white text-brand border-t-2 border-brand">ALL PROPERTIES</button>
+        <button onclick="setSearchTab('Apartments', this)" class="search-tab px-6 py-3.5 text-gray-600 hover:text-brand">APARTMENTS</button>
+        <button onclick="setSearchTab('Villas', this)" class="search-tab px-6 py-3.5 text-gray-600 hover:text-brand">VILLAS</button>
+        <button onclick="setSearchTab('Plots', this)" class="search-tab px-6 py-3.5 text-gray-600 hover:text-brand">PLOTS</button>
+      </div>
+
+      <!-- Search Inputs -->
+      <div class="p-5 grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+        <div>
+          <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1">City / Locality</label>
+          <input id="filterLocation" type="text" placeholder="Chennai, Trichy, Coimbatore..." class="w-full border border-gray-300 rounded px-3 py-2.5 text-sm focus:outline-none focus:border-brand" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Property Type</label>
+          <select id="filterType" class="w-full border border-gray-300 rounded px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-brand">
+            <option value="All">All Types</option>
+            <option value="Apartments">Apartments</option>
+            <option value="Villas">Villas</option>
+            <option value="Plots">Plots</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Project Status</label>
+          <select id="filterStatus" class="w-full border border-gray-300 rounded px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-brand">
+            <option value="All">All Status</option>
+            <option value="Ongoing">Ongoing</option>
+            <option value="Ready to Move">Ready to Move</option>
+            <option value="Upcoming">Upcoming</option>
+          </select>
+        </div>
+        <div>
+          <button onclick="fetchProjects()" class="w-full bg-brand hover:bg-brand-dark text-white font-bold text-sm py-2.5 rounded shadow transition uppercase tracking-wider">
+            Search
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Showcase Section -->
+  <section id="projects" class="max-w-7xl mx-auto px-4 py-16">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <p class="text-brand font-semibold text-xs uppercase tracking-[0.2em]">Our Portfolio</p>
+      <h2 class="text-2xl md:text-3xl font-bold text-[#1C1C1C] mt-1">Ongoing & Ready-to-Move Projects</h2>
+      <div class="w-16 h-1 bg-brand mx-auto mt-3"></div>
+    </div>
+
+    <!-- Quick City Filter Pills (Casagrand style) -->
+    <div class="flex flex-wrap justify-center gap-2.5 mb-10">
+      <button onclick="filterByCity('')" class="city-pill px-5 py-2 rounded-full text-xs font-semibold bg-[#1C1C1C] text-white">All Cities</button>
+      <button onclick="filterByCity('Chennai')" class="city-pill px-5 py-2 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand hover:text-white transition">Chennai</button>
+      <button onclick="filterByCity('Trichy')" class="city-pill px-5 py-2 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand hover:text-white transition">Trichy</button>
+      <button onclick="filterByCity('Coimbatore')" class="city-pill px-5 py-2 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 hover:bg-brand hover:text-white transition">Coimbatore</button>
+    </div>
+
+    <!-- Dynamic Projects Grid -->
+    <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <p class="col-span-full text-center text-gray-500 py-10">Loading projects...</p>
+    </div>
+  </section>
+
+  <!-- Casagrand-Style Trust / Numbers Strip -->
+  <section id="about" class="bg-[#F8F8F8] border-y border-gray-200 py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-brand font-semibold text-xs uppercase tracking-[0.2em]">The Sastik Legacy</p>
+        <h2 class="text-2xl md:text-3xl font-bold text-[#1C1C1C] mt-1">Building Value & Trust Across Generations</h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+          <p class="text-3xl md:text-4xl font-extrabold text-brand">15+</p>
+          <p class="text-xs font-semibold text-gray-600 uppercase mt-2">Years of Excellence</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+          <p class="text-3xl md:text-4xl font-extrabold text-brand">2,500+</p>
+          <p class="text-xs font-semibold text-gray-600 uppercase mt-2">Happy Families</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+          <p class="text-3xl md:text-4xl font-extrabold text-brand">3.5M+</p>
+          <p class="text-xs font-semibold text-gray-600 uppercase mt-2">Sq.Ft Delivered</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
+          <p class="text-3xl md:text-4xl font-extrabold text-brand">100%</p>
+          <p class="text-xs font-semibold text-gray-600 uppercase mt-2">Clear Title & RERA</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact / Schedule Site Visit -->
+  <section id="contact" class="max-w-7xl mx-auto px-4 py-16">
+    <div class="bg-[#1C1C1C] rounded-xl overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12">
+      <div class="lg:col-span-5 p-8 md:p-12 text-white flex flex-col justify-center">
+        <span class="text-brand text-xs font-bold uppercase tracking-widest">Get in Touch</span>
+        <h2 class="text-2xl md:text-3xl font-bold mt-2">Schedule a Free Site Visit</h2>
+        <p class="text-gray-400 text-sm mt-3 leading-relaxed">
+          Have questions about floor plans, home loans, or pricing? Leave your details and our Sastik property advisor will call you back within 15 minutes.
+        </p>
+        <div class="mt-8 space-y-3 text-sm text-gray-300">
+          <p>📍 <strong class="text-white">Corporate Office:</strong> Tamil Nadu, India</p>
+          <p>📞 <strong class="text-white">Sales Helpline:</strong> +91 98765 43210</p>
+          <p>✉️ <strong class="text-white">Email:</strong> sales@sastikpromoters.com</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-white p-8 md:p-12">
+        <form id="contactForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input type="text" id="leadName" required placeholder="Full Name *" class="border border-gray-300 rounded px-4 py-3 text-sm focus:outline-none focus:border-brand" />
+          <input type="tel" id="leadPhone" required placeholder="Mobile Number (+91) *" class="border border-gray-300 rounded px-4 py-3 text-sm focus:outline-none focus:border-brand" />
+          <input type="email" id="leadEmail" placeholder="Email Address" class="border border-gray-300 rounded px-4 py-3 text-sm focus:outline-none focus:border-brand" />
+          <input type="text" id="leadProject" placeholder="Preferred Project / City" class="border border-gray-300 rounded px-4 py-3 text-sm focus:outline-none focus:border-brand" />
+          <textarea id="leadMessage" rows="3" placeholder="Your Requirements (e.g., 3 BHK, Budget 80L)" class="sm:col-span-2 border border-gray-300 rounded px-4 py-3 text-sm focus:outline-none focus:border-brand"></textarea>
+          <button type="submit" class="sm:col-span-2 bg-brand hover:bg-brand-dark text-white font-bold py-3.5 rounded text-sm uppercase tracking-wider transition">
+            Submit Enquiry
+          </button>
+          <p id="formStatus" class="sm:col-span-2 text-sm font-medium hidden"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#141414] text-gray-400 pt-14 pb-8 text-xs">
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-gray-800">
+      <div>
+        <span class="text-xl font-extrabold text-white tracking-tight">SASTIK</span>
+        <span class="block text-[10px] font-semibold tracking-[0.2em] text-brand uppercase">Promoters & Builders</span>
+        <p class="mt-4 leading-relaxed text-gray-400">
+          Committed to building superior residential apartments, villas, and plotted developments with transparent pricing and timely delivery.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold uppercase tracking-wider mb-3">Quick Links</h4>
+        <ul class="space-y-2">
+          <li><a href="#projects" class="hover:text-brand">Ongoing Projects</a></li>
+          <li><a href="#about" class="hover:text-brand">About Sastik</a></li>
+          <li><a href="#contact" class="hover:text-brand">Contact Us</a></li>
+          <li><a href="/admin" class="hover:text-brand">Admin Portal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold uppercase tracking-wider mb-3">Properties By Type</h4>
+        <ul class="space-y-2">
+          <li><button onclick="quickFilter('Apartments')" class="hover:text-brand">Luxury Apartments</button></li>
+          <li><button onclick="quickFilter('Villas')" class="hover:text-brand">Gated Villas</button></li>
+          <li><button onclick="quickFilter('Plots')" class="hover:text-brand">DTCP Approved Plots</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold uppercase tracking-wider mb-3">Connect With Us</h4>
+        <p>Sales: +91 98765 43210</p>
+        <p class="mt-1">Email: sales@sastikpromoters.com</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 pt-6 flex flex-col md:flex-row justify-between items-center text-[11px] text-gray-500">
+      <p>&copy; 2026 Sastik Promoters and Builders. All Rights Reserved.</p>
+      <p class="mt-2 md:mt-0">Disclaimer: All project renderings and specifications are for informational purposes.</p>
+    </div>
+  </footer>
+
+  <!-- Sticky Right-Side Quick Action Bar (Signature Casagrand Feature) -->
+  <div class="fixed right-0 top-1/2 -translate-y-1/2 z-40 flex flex-col shadow-lg">
+    <button onclick="openEnquiryModal('Quick Side Enquiry')" class="bg-brand hover:bg-brand-dark text-white text-xs font-bold px-3 py-4 rounded-tl-md transition [writing-mode:vertical-rl] rotate-180 tracking-wider">
+      ENQUIRE NOW
+    </button>
+    <a href="https://wa.me/919876543210?text=Hi%20Sastik%20Promoters,%20I%20am%20interested%20in%20your%20projects." target="_blank" class="bg-emerald-600 hover:bg-emerald-700 text-white p-3 text-center text-lg transition" title="WhatsApp Us">
+      💬
+    </a>
+    <a href="tel:+919876543210" class="bg-[#1C1C1C] hover:bg-black text-white p-3 text-center text-lg rounded-bl-md transition" title="Call Us">
+      📞
+    </a>
+  </div>
+
+  <!-- Enquiry Modal -->
+  <div id="enquiryModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg max-w-md w-full p-7 relative shadow-2xl border-t-4 border-brand">
+      <button onclick="closeEnquiryModal()" class="absolute top-3 right-4 text-gray-400 hover:text-black text-2xl">&times;</button>
+      <h3 class="text-xl font-bold text-[#1C1C1C]">Get Brochure & Price Sheet</h3>
+      <p id="modalProjectTitle" class="text-xs font-semibold text-brand uppercase mt-1 mb-5"></p>
+      <form id="modalForm" class="space-y-3">
+        <input type="text" id="mName" required placeholder="Your Name *" class="w-full border border-gray-300 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-brand" />
+        <input type="tel" id="mPhone" required placeholder="Mobile Number *" class="w-full border border-gray-300 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-brand" />
+        <input type="email" id="mEmail" placeholder="Email Address" class="w-full border border-gray-300 rounded px-4 py-2.5 text-sm focus:outline-none focus:border-brand" />
+        <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-white font-bold py-3 rounded text-sm uppercase tracking-wider transition">
+          Request Instant Callback
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let activeProjectInterest = 'General Enquiry';
+    let currentSlide = 0;
+
+    // Auto Hero Slider
+    function goToSlide(index) {
+      const slides = document.querySelectorAll('.hero-slide');
+      slides.forEach((s, i) => {
+        s.classList.toggle('opacity-100', i === index);
+        s.classList.toggle('opacity-0', i !== index);
+        s.classList.toggle('pointer-events-none', i !== index);
+        document.getElementById(`dot-${i}`).className = i === index
+          ? 'w-8 h-1.5 rounded-full bg-brand'
+          : 'w-8 h-1.5 rounded-full bg-white/50';
+      });
+      currentSlide = index;
+    }
+    setInterval(() => goToSlide((currentSlide + 1) % 2), 6000);
+
+    // Search Tabs
+    function setSearchTab(type, btn) {
+      document.querySelectorAll('.search-tab').forEach(b => {
+        b.className = 'search-tab px-6 py-3.5 text-gray-600 hover:text-brand';
+      });
+      btn.className = 'search-tab px-6 py-3.5 bg-white text-brand border-t-2 border-brand';
+      document.getElementById('filterType').value = type;
+      fetchProjects();
+    }
+
+    function filterByCity(city) {
+      document.getElementById('filterLocation').value = city;
+      fetchProjects();
+    }
+
+    function quickFilter(type) {
+      document.getElementById('filterType').value = type;
+      fetchProjects();
+    }
+
+    // Fetch Projects from Backend
+    async function fetchProjects() {
+      const loc = document.getElementById('filterLocation').value.trim();
+      const type = document.getElementById('filterType').value;
+      const status = document.getElementById('filterStatus').value;
+
+      const params = new URLSearchParams();
+      if (loc) params.append('location', loc);
+      if (type !== 'All') params.append('type', type);
+      if (status !== 'All') params.append('status', status);
+
+      const grid = document.getElementById('projectsGrid');
+      grid.innerHTML = '<p class="col-span-full text-center text-gray-500 py-10">Loading projects...</p>';
+
+      try {
+        const res = await fetch(`/api/projects?${params.toString()}`);
+        const projects = await res.json();
+
+        if (!projects.length) {
+          grid.innerHTML = '<p class="col-span-full text-center text-gray-500 py-10">No properties found for this filter.</p>';
+          return;
+        }
+
+        grid.innerHTML = projects.map(p => `
+          <div class="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition border border-gray-200 flex flex-col">
+            <div class="relative h-56 overflow-hidden">
+              <img src="${p.image_url}" alt="${p.title}" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+              <span class="absolute top-3 left-3 bg-brand text-white text-[10px] font-bold px-3 py-1 rounded-sm uppercase tracking-wider">
+                ${p.status}
+              </span>
+              <span class="absolute bottom-3 left-3 bg-black/75 text-white text-[11px] font-medium px-2.5 py-1 rounded-sm">
+                📍 ${p.location}
+              </span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start gap-2">
+                  <h3 class="text-lg font-bold text-[#1C1C1C]">${p.title}</h3>
+                  <span class="text-[11px] font-semibold bg-gray-100 text-gray-700 px-2 py-0.5 rounded">${p.property_type}</span>
+                </div>
+                <p class="text-base font-extrabold text-brand mt-1.5">${p.price}</p>
+                <p class="text-xs font-medium text-gray-600 mt-1">🏠 ${p.configuration}</p>
+                <p class="text-xs text-gray-500 mt-2.5 line-clamp-2">${p.description || ''}</p>
+                ${p.rera_id ? `<p class="text-[10px] text-gray-400 mt-3 pt-2 border-t border-gray-100">RERA / Approval: ${p.rera_id}</p>` : ''}
+              </div>
+              <div class="mt-4 pt-3 flex gap-2">
+                <button onclick="openEnquiryModal('${p.title.replace(/'/g, "\\'")}')" class="flex-1 bg-brand hover:bg-brand-dark text-white text-xs font-bold py-2.5 rounded transition uppercase">
+                  Enquire Now
+                </button>
+                <a href="https://wa.me/919876543210?text=Hi,%20I%20would%20like%20details%20for%20${encodeURIComponent(p.title)}" target="_blank" class="px-3.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold py-2.5 rounded transition flex items-center">
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        grid.innerHTML = '<p class="col-span-full text-center text-red-500 py-10">Unable to load projects. Check backend connection.</p>';
+      }
+    }
+
+    function openEnquiryModal(projectTitle) {
+      activeProjectInterest = projectTitle;
+      document.getElementById('modalProjectTitle').textContent = `Project: ${projectTitle}`;
+      document.getElementById('enquiryModal').classList.remove('hidden');
+    }
+
+    function closeEnquiryModal() {
+      document.getElementById('enquiryModal').classList.add('hidden');
+    }
+
+    async function submitLead(payload, onSuccess) {
+      const res = await fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) onSuccess();
+      else alert('Submission failed. Please try again.');
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitLead({
+        name: document.getElementById('leadName').value,
+        phone: document.getElementById('leadPhone').value,
+        email: document.getElementById('leadEmail').value,
+        project_interest: document.getElementById('leadProject').value || 'General',
+        message: document.getElementById('leadMessage').value
+      }, () => {
+        const status = document.getElementById('formStatus');
+        status.textContent = 'Thank you! Our Sastik advisor will call you shortly.';
+        status.className = 'sm:col-span-2 text-sm font-semibold text-emerald-600 block';
+        e.target.reset();
+      });
+    });
+
+    document.getElementById('modalForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      submitLead({
+        name: document.getElementById('mName').value,
+        phone: document.getElementById('mPhone').value,
+        email: document.getElementById('mEmail').value,
+        project_interest: activeProjectInterest,
+        message: 'Requested Brochure / Price Sheet'
+      }, () => {
+        alert('Thank you! Our team will contact you shortly.');
+        e.target.reset();
+        closeEnquiryModal();
+      });
+    });
+
+    fetchProjects();
+  </script>
+</body>
+</html>

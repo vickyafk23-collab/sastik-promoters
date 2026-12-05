@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Sastik Promoters and Builders</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; }
+    .bg-brand { background-color: #F36F21; }
+    .bg-brand-dark { background-color: #D95B12; }
+    .text-brand { color: #F36F21; }
+    .border-brand { border-color: #F36F21; }
+  </style>
+</head>
+<body class="bg-gray-100 text-[#222222] min-h-screen">
+
+  <!-- Login View -->
+  <div id="loginView" class="min-h-screen flex items-center justify-center p-4 bg-[#1C1C1C]">
+    <div class="bg-white p-8 rounded-xl shadow-2xl max-w-sm w-full border-t-4 border-brand">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-10 h-10 bg-brand text-white font-bold text-xl flex items-center justify-center rounded">S</div>
+        <div>
+          <h1 class="text-xl font-bold text-[#1C1C1C] leading-none">SASTIK ADMIN</h1>
+          <p class="text-[11px] text-gray-500 mt-0.5">Promoters & Builders</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Admin Password</label>
+          <input type="password" id="adminPasswordInput" required placeholder="Enter password" class="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-brand" />
+        </div>
+        <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-white font-bold py-2.5 rounded-lg text-sm uppercase tracking-wider transition">
+          Sign In
+        </button>
+        <p id="loginError" class="text-xs text-red-600 font-medium hidden"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="dashboardView" class="hidden">
+    <!-- Top Header -->
+    <header class="bg-[#1C1C1C] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 shadow">
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 bg-brand text-white font-bold flex items-center justify-center rounded">S</span>
+          <span class="font-bold tracking-wide text-sm sm:text-base">SASTIK ADMIN</span>
+        </div>
+        <a href="/" target="_blank" class="text-xs text-gray-300 hover:text-brand underline">View Live Site ↗</a>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="switchTab('projects')" id="tabProjectsBtn" class="px-4 py-1.5 rounded text-xs sm:text-sm font-semibold bg-brand text-white">
+          Projects
+        </button>
+        <button onclick="switchTab('leads')" id="tabLeadsBtn" class="px-4 py-1.5 rounded text-xs sm:text-sm font-semibold bg-gray-800 text-gray-300 hover:text-white">
+          Leads
+        </button>
+        <button onclick="logout()" class="text-xs text-red-400 hover:text-red-300 ml-3 font-medium">
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 sm:p-6">
+
+      <!-- PROJECTS TAB -->
+      <section id="projectsTab" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Add / Edit Project Form -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 h-fit">
+          <h2 id="formHeading" class="text-lg font-bold text-[#1C1C1C] mb-4">Add New Project</h2>
+          <form id="projectForm" class="space-y-3">
+            <input type="hidden" id="editId" />
+
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Project Name *</label>
+              <input type="text" id="pTitle" required placeholder="e.g., Sastik Aurelia" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Location *</label>
+              <input type="text" id="pLocation" required placeholder="e.g., OMR, Chennai" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Price *</label>
+              <input type="text" id="pPrice" required placeholder="e.g., ₹85 Lakhs Onwards" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Type</label>
+                <select id="pType" class="w-full border border-gray-300 rounded px-3 py-2 text-sm bg-white focus:outline-none focus:border-brand">
+                  <option value="Apartments">Apartments</option>
+                  <option value="Villas">Villas</option>
+                  <option value="Plots">Plots</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Status</label>
+                <select id="pStatus" class="w-full border border-gray-300 rounded px-3 py-2 text-sm bg-white focus:outline-none focus:border-brand">
+                  <option value="Ongoing">Ongoing</option>
+                  <option value="Ready to Move">Ready to Move</option>
+                  <option value="Upcoming">Upcoming</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Configuration *</label>
+              <input type="text" id="pConfig" required placeholder="e.g., 2 & 3 BHK Luxury Homes" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1">RERA / DTCP ID</label>
+              <input type="text" id="pRera" placeholder="e.g., TN/29/Building/0142/2026" class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Image URL *</label>
+              <input type="url" id="pImage" required placeholder="https://images.unsplash.com/..." class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-gray-500 uppercase mb-1">Description</label>
+              <textarea id="pDesc" rows="3" placeholder="Short project highlights..." class="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-brand"></textarea>
+            </div>
+
+            <div class="flex gap-2 pt-2">
+              <button type="submit" class="flex-1 bg-brand hover:bg-brand-dark text-white font-bold py-2.5 rounded text-sm uppercase tracking-wider transition">
+                Save Project
+              </button>
+              <button type="button" onclick="resetProjectForm()" class="px-4 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded text-sm font-semibold">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Live Projects List -->
+        <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="text-lg font-bold text-[#1C1C1C]">Live Projects</h2>
+            <span id="projectCount" class="text-xs font-semibold bg-gray-100 text-gray-600 px-3 py-1 rounded-full">0 Projects</span>
+          </div>
+          <div id="adminProjectsList" class="space-y-4">
+            <p class="text-sm text-gray-500">Loading projects...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEADS TAB -->
+      <section id="leadsTab" class="hidden bg-white p-6 rounded-xl shadow-sm border border-gray-200 overflow-x-auto">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-lg font-bold text-[#1C1C1C]">Customer Enquiries</h2>
+          <button onclick="loadAdminLeads()" class="text-xs font-semibold text-brand hover:underline">↻ Refresh</button>
+        </div>
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b bg-gray-50 text-xs uppercase text-gray-500">
+              <th class="p-3">Date</th>
+              <th class="p-3">Customer</th>
+              <th class="p-3">Contact</th>
+              <th class="p-3">Project Interest</th>
+              <th class="p-3">Message</th>
+              <th class="p-3">Status</th>
+            </tr>
+          </thead>
+          <tbody id="adminLeadsList" class="divide-y"></tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    let adminPass = sessionStorage.getItem('sastik_admin_pass') || '';
+    let allProjects = [];
+
+    if (adminPass) showDashboard();
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const password = document.getElementById('adminPasswordInput').value;
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password })
+      });
+
+      if (res.ok) {
+        adminPass = password;
+        sessionStorage.setItem('sastik_admin_pass', password);
+        showDashboard();
+      } else {
+        const err = document.getElementById('loginError');
+        err.textContent = 'Invalid password. Please try again.';
+        err.classList.remove('hidden');
+      }
+    });
+
+    function logout() {
+      sessionStorage.removeItem('sastik_admin_pass');
+      location.reload();
+    }
+
+    function showDashboard() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+      loadAdminProjects();
+      loadAdminLeads();
+    }
+
+    function switchTab(tab) {
+      document.getElementById('projectsTab').classList.toggle('hidden', tab !== 'projects');
+      document.getElementById('leadsTab').classList.toggle('hidden', tab !== 'leads');
+
+      document.getElementById('tabProjectsBtn').className = tab === 'projects'
+        ? 'px-4 py-1.5 rounded text-xs sm:text-sm font-semibold bg-brand text-white'
+        : 'px-4 py-1.5 rounded text-xs sm:text-sm font-semibold bg-gray-800 text-gray-300 hover:text-white';
+
+      document.getElementById('tabLeadsBtn').className = tab === 'leads'
+        ? 'px-4 py-1.5 rounded text-xs sm:text-sm font-semibold bg-brand text-white'
+        : 'px-4 py-1.5 rounded text-xs sm:text-sm font-semibold bg-gray-800 text-gray-300 hover:text-white';
+    }
+
+    async function loadAdminProjects() {
+      const res = await fetch('/api/projects');
+      allProjects = await res.json();
+      document.getElementById('projectCount').textContent = `${allProjects.length} Projects`;
+
+      const container = document.getElementById('adminProjectsList');
+      if (!allProjects.length) {
+        container.innerHTML = '<p class="text-sm text-gray-500 py-6 text-center">No projects yet. Add your first project on the left.</p>';
+        return;
+      }
+
+      container.innerHTML = allProjects.map(p => `
+        <div class="flex flex-col sm:flex-row gap-4 border border-gray-200 rounded-lg p-4 items-center justify-between hover:border-brand transition">
+          <div class="flex items-center gap-4 w-full sm:w-auto">
+            <img src="${p.image_url}" alt="${p.title}" class="w-20 h-16 object-cover rounded" />
+            <div>
+              <h3 class="font-bold text-[#1C1C1C] text-sm">${p.title}</h3>
+              <p class="text-xs text-gray-500">${p.location} • ${p.property_type} • ${p.status}</p>
+              <p class="text-xs font-bold text-brand mt-0.5">${p.price}</p>
+            </div>
+          </div>
+          <div class="flex gap-2 w-full sm:w-auto justify-end">
+            <button onclick="editProject('${p.id}')" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded text-xs font-semibold">Edit</button>
+            <button onclick="deleteProject('${p.id}')" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded text-xs font-semibold">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function editProject(id) {
+      const p = allProjects.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('editId').value = p.id;
+      document.getElementById('formHeading').textContent = 'Edit Project';
+      document.getElementById('pTitle').value = p.title;
+      document.getElementById('pLocation').value = p.location;
+      document.getElementById('pPrice').value = p.price;
+      document.getElementById('pType').value = p.property_type;
+      document.getElementById('pStatus').value = p.status;
+      document.getElementById('pConfig').value = p.configuration;
+      document.getElementById('pRera').value = p.rera_id || '';
+      document.getElementById('pImage').value = p.image_url;
+      document.getElementById('pDesc').value = p.description || '';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetProjectForm() {
+      document.getElementById('editId').value = '';
+      document.getElementById('formHeading').textContent = 'Add New Project';
+      document.getElementById('projectForm').reset();
+    }
+
+    document.getElementById('projectForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('editId').value;
+      const payload = {
+        title: document.getElementById('pTitle').value,
+        location: document.getElementById('pLocation').value,
+        price: document.getElementById('pPrice').value,
+        property_type: document.getElementById('pType').value,
+        status: document.getElementById('pStatus').value,
+        configuration: document.getElementById('pConfig').value,
+        rera_id: document.getElementById('pRera').value,
+        image_url: document.getElementById('pImage').value,
+        description: document.getElementById('pDesc').value
+      };
+
+      const url = id ? `/api/admin/projects/${id}` : '/api/admin/projects';
+      const method = id ? 'PUT' : 'POST';
+
+      const res = await fetch(url, {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-password': adminPass
+        },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok) {
+        resetProjectForm();
+        loadAdminProjects();
+      } else {
+        alert('Error saving project. Check your server or password.');
+      }
+    });
+
+    async function deleteProject(id) {
+      if (!confirm('Delete this project permanently?')) return;
+      const res = await fetch(`/api/admin/projects/${id}`, {
+        method: 'DELETE',
+        headers: { 'x-admin-password': adminPass }
+      });
+      if (res.ok) loadAdminProjects();
+    }
+
+    async function loadAdminLeads() {
+      const res = await fetch('/api/admin/leads', {
+        headers: { 'x-admin-password': adminPass }
+      });
+      const leads = await res.json();
+      const tbody = document.getElementById('adminLeadsList');
+
+      if (!leads.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-gray-500">No enquiries received yet.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = leads.map(l => `
+        <tr class="hover:bg-gray-50">
+          <td class="p-3 text-xs text-gray-500 whitespace-nowrap">${new Date(l.created_at).toLocaleDateString('en-IN')}</td>
+          <td class="p-3 font-semibold text-[#1C1C1C]">${l.name}</td>
+          <td class="p-3 text-xs">
+            <a href="tel:${l.phone}" class="font-medium text-brand hover:underline">${l.phone}</a>
+            <br><span class="text-gray-400">${l.email || '-'}</span>
+          </td>
+          <td class="p-3 font-medium text-gray-800">${l.project_interest || '-'}</td>
+          <td class="p-3 text-xs text-gray-600 max-w-xs">${l.message || '-'}</td>
+          <td class="p-3">
+            <select onchange="updateLeadStatus('${l.id}', this.value)" class="border border-gray-300 rounded px-2 py-1 text-xs bg-white focus:outline-none focus:border-brand">
+              ${['New', 'Contacted', 'Site Visit', 'Closed'].map(s => `<option value="${s}" ${l.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function updateLeadStatus(id, status) {
+      await fetch(`/api/admin/leads/${id}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-password': adminPass
+        },
+        body: JSON.stringify({ status })
+      });
+    }
+  </script>
+</body>
+</html>
