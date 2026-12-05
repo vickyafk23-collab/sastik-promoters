@@ -130,7 +130,7 @@
             </div>
 
             <div class="flex gap-2 pt-2">
-              <button type="submit" class="flex-1 bg-brand hover:bg-brand-dark text-white font-bold py-2.5 rounded text-sm uppercase tracking-wider transition">
+              <button type="submit" id="saveBtn" class="flex-1 bg-brand hover:bg-brand-dark text-white font-bold py-2.5 rounded text-sm uppercase tracking-wider transition">
                 Save Project
               </button>
               <button type="button" onclick="resetProjectForm()" class="px-4 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded text-sm font-semibold">
@@ -180,11 +180,21 @@
     let adminPass = sessionStorage.getItem('sastik_admin_pass') || '';
     let allProjects = [];
 
-    if (adminPass) showDashboard();
+    // Re-verify saved session against backend on page load
+    if (adminPass) {
+      fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: adminPass })
+      }).then(res => {
+        if (res.ok) showDashboard();
+        else logout();
+      }).catch(() => logout());
+    }
 
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const password = document.getElementById('adminPasswordInput').value;
+      const password = document.getElementById('adminPasswordInput').value.trim();
       const res = await fetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -204,7 +214,9 @@
 
     function logout() {
       sessionStorage.removeItem('sastik_admin_pass');
-      location.reload();
+      adminPass = '';
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
     }
 
     function showDashboard() {
@@ -228,32 +240,41 @@
     }
 
     async function loadAdminProjects() {
-      const res = await fetch('/api/projects');
-      allProjects = await res.json();
-      document.getElementById('projectCount').textContent = `${allProjects.length} Projects`;
-
       const container = document.getElementById('adminProjectsList');
-      if (!allProjects.length) {
-        container.innerHTML = '<p class="text-sm text-gray-500 py-6 text-center">No projects yet. Add your first project on the left.</p>';
-        return;
-      }
+      try {
+        const res = await fetch('/api/projects');
+        const data = await res.json();
+        if (!res.ok) {
+          container.innerHTML = `<p class="text-sm text-red-600 py-4">Backend Error: ${data.error || res.statusText}</p>`;
+          return;
+        }
+        allProjects = data;
+        document.getElementById('projectCount').textContent = `${allProjects.length} Projects`;
 
-      container.innerHTML = allProjects.map(p => `
-        <div class="flex flex-col sm:flex-row gap-4 border border-gray-200 rounded-lg p-4 items-center justify-between hover:border-brand transition">
-          <div class="flex items-center gap-4 w-full sm:w-auto">
-            <img src="${p.image_url}" alt="${p.title}" class="w-20 h-16 object-cover rounded" />
-            <div>
-              <h3 class="font-bold text-[#1C1C1C] text-sm">${p.title}</h3>
-              <p class="text-xs text-gray-500">${p.location} • ${p.property_type} • ${p.status}</p>
-              <p class="text-xs font-bold text-brand mt-0.5">${p.price}</p>
+        if (!allProjects.length) {
+          container.innerHTML = '<p class="text-sm text-gray-500 py-6 text-center">No projects yet. Add your first project on the left.</p>';
+          return;
+        }
+
+        container.innerHTML = allProjects.map(p => `
+          <div class="flex flex-col sm:flex-row gap-4 border border-gray-200 rounded-lg p-4 items-center justify-between hover:border-brand transition">
+            <div class="flex items-center gap-4 w-full sm:w-auto">
+              <img src="${p.image_url}" alt="${p.title}" class="w-20 h-16 object-cover rounded" />
+              <div>
+                <h3 class="font-bold text-[#1C1C1C] text-sm">${p.title}</h3>
+                <p class="text-xs text-gray-500">${p.location} • ${p.property_type} • ${p.status}</p>
+                <p class="text-xs font-bold text-brand mt-0.5">${p.price}</p>
+              </div>
+            </div>
+            <div class="flex gap-2 w-full sm:w-auto justify-end">
+              <button onclick="editProject('${p.id}')" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded text-xs font-semibold">Edit</button>
+              <button onclick="deleteProject('${p.id}')" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded text-xs font-semibold">Delete</button>
             </div>
           </div>
-          <div class="flex gap-2 w-full sm:w-auto justify-end">
-            <button onclick="editProject('${p.id}')" class="px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded text-xs font-semibold">Edit</button>
-            <button onclick="deleteProject('${p.id}')" class="px-3 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 rounded text-xs font-semibold">Delete</button>
-          </div>
-        </div>
-      `).join('');
+        `).join('');
+      } catch (err) {
+        container.innerHTML = `<p class="text-sm text-red-600 py-4">Network Error: ${err.message}</p>`;
+      }
     }
 
     function editProject(id) {
@@ -281,6 +302,10 @@
 
     document.getElementById('projectForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const saveBtn = document.getElementById('saveBtn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving...';
+
       const id = document.getElementById('editId').value;
       const payload = {
         title: document.getElementById('pTitle').value,
@@ -297,20 +322,29 @@
       const url = id ? `/api/admin/projects/${id}` : '/api/admin/projects';
       const method = id ? 'PUT' : 'POST';
 
-      const res = await fetch(url, {
-        method,
-        headers: {
-          'Content-Type': 'application/json',
-          'x-admin-password': adminPass
-        },
-        body: JSON.stringify(payload)
-      });
+      try {
+        const res = await fetch(url, {
+          method,
+          headers: {
+            'Content-Type': 'application/json',
+            'x-admin-password': adminPass
+          },
+          body: JSON.stringify(payload)
+        });
 
-      if (res.ok) {
-        resetProjectForm();
-        loadAdminProjects();
-      } else {
-        alert('Error saving project. Check your server or password.');
+        if (res.ok) {
+          resetProjectForm();
+          loadAdminProjects();
+        } else {
+          const errData = await res.json().catch(() => ({}));
+          alert(`Save Failed (${res.status}): ${errData.error || res.statusText}`);
+          if (res.status === 401) logout();
+        }
+      } catch (err) {
+        alert(`Network Error: ${err.message}`);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Save Project';
       }
     });
 
@@ -321,12 +355,17 @@
         headers: { 'x-admin-password': adminPass }
       });
       if (res.ok) loadAdminProjects();
+      else {
+        const errData = await res.json().catch(() => ({}));
+        alert(`Delete Failed (${res.status}): ${errData.error || res.statusText}`);
+      }
     }
 
     async function loadAdminLeads() {
       const res = await fetch('/api/admin/leads', {
         headers: { 'x-admin-password': adminPass }
       });
+      if (!res.ok) return;
       const leads = await res.json();
       const tbody = document.getElementById('adminLeadsList');
 
