@@ -52,7 +52,7 @@
           Projects
         </button>
         <button onclick="switchTab('media')" id="tabMediaBtn" class="px-4 py-1.5 rounded text-xs sm:text-sm font-semibold bg-neutral-800 text-gray-300 hover:text-white">
-          Logo & All Website Images
+          Logo, Banners & Markets
         </button>
         <button onclick="switchTab('leads')" id="tabLeadsBtn" class="px-4 py-1.5 rounded text-xs sm:text-sm font-semibold bg-neutral-800 text-gray-300 hover:text-white">
           Leads
@@ -154,14 +154,14 @@
         </div>
       </section>
 
-      <!-- LOGO & ALL WEBSITE IMAGES TAB -->
+      <!-- LOGO, BANNERS & MARKETS TAB -->
       <section id="mediaTab" class="hidden bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-gray-200 max-w-5xl mx-auto">
         <div class="mb-6 pb-4 border-b border-gray-200">
-          <h2 class="text-xl font-bold text-black">Website Logo, Hero Banner & All Page Images</h2>
-          <p class="text-xs text-gray-500 mt-1">Click <strong>Upload Photo</strong> on any card below to pick an image from your device, then click <strong>Save Logo & All Website Images</strong>.</p>
+          <h2 class="text-xl font-bold text-black">Website Logo & Main Banners</h2>
+          <p class="text-xs text-gray-500 mt-1">Click <strong>Upload</strong> on any box below to choose an image from your device, then click <strong>Save Logo & Banners</strong>.</p>
         </div>
 
-        <form id="mediaForm" class="space-y-8">
+        <form id="mediaForm" class="space-y-6">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <!-- Website Logo -->
             <div class="border border-gray-200 rounded-lg p-4 flex flex-col justify-between">
@@ -172,8 +172,8 @@
                 </div>
               </div>
               <div class="flex gap-1.5">
-                <input type="text" id="sLogoUrl" required oninput="document.getElementById('prevLogo').src=this.value" class="flex-1 border border-gray-300 rounded px-2.5 py-2 text-xs" />
-                <label class="bg-black text-white text-xs font-semibold px-3 py-2 rounded cursor-pointer shrink-0">
+                <input type="text" id="sLogoUrl" required placeholder="URL or Upload" oninput="document.getElementById('prevLogo').src=this.value" class="flex-1 border border-gray-300 rounded px-2.5 py-2 text-xs" />
+                <label class="bg-black text-white text-xs font-semibold px-3 py-2 rounded cursor-pointer shrink-0 flex items-center">
                   Upload
                   <input type="file" accept="image/*" class="hidden" onchange="uploadImageFile(this, 'sLogoUrl', 'prevLogo')" />
                 </label>
@@ -187,8 +187,8 @@
                 <img id="prevHero" src="" alt="Hero Preview" class="w-full h-36 object-cover rounded mb-3 bg-gray-100" />
               </div>
               <div class="flex gap-1.5">
-                <input type="text" id="sHeroImage" required oninput="document.getElementById('prevHero').src=this.value" class="flex-1 border border-gray-300 rounded px-2.5 py-2 text-xs" />
-                <label class="bg-black text-white text-xs font-semibold px-3 py-2 rounded cursor-pointer shrink-0">
+                <input type="text" id="sHeroImage" required placeholder="URL or Upload" oninput="document.getElementById('prevHero').src=this.value" class="flex-1 border border-gray-300 rounded px-2.5 py-2 text-xs" />
+                <label class="bg-black text-white text-xs font-semibold px-3 py-2 rounded cursor-pointer shrink-0 flex items-center">
                   Upload
                   <input type="file" accept="image/*" class="hidden" onchange="uploadImageFile(this, 'sHeroImage', 'prevHero')" />
                 </label>
@@ -202,8 +202,8 @@
                 <img id="prevStandard" src="" alt="Standard Preview" class="w-full h-36 object-cover rounded mb-3 bg-gray-100" />
               </div>
               <div class="flex gap-1.5">
-                <input type="text" id="sStandardImage" required oninput="document.getElementById('prevStandard').src=this.value" class="flex-1 border border-gray-300 rounded px-2.5 py-2 text-xs" />
-                <label class="bg-black text-white text-xs font-semibold px-3 py-2 rounded cursor-pointer shrink-0">
+                <input type="text" id="sStandardImage" required placeholder="URL or Upload" oninput="document.getElementById('prevStandard').src=this.value" class="flex-1 border border-gray-300 rounded px-2.5 py-2 text-xs" />
+                <label class="bg-black text-white text-xs font-semibold px-3 py-2 rounded cursor-pointer shrink-0 flex items-center">
                   Upload
                   <input type="file" accept="image/*" class="hidden" onchange="uploadImageFile(this, 'sStandardImage', 'prevStandard')" />
                 </label>
@@ -211,61 +211,33 @@
             </div>
           </div>
 
-          <!-- 3 Explore Our Markets Cards -->
-          <div>
-            <h3 class="text-sm font-bold uppercase tracking-wider text-gray-800 mb-3">4. Explore Our Markets (3 Cards)</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <!-- Market 1 -->
-              <div class="border border-gray-200 rounded-lg p-4 space-y-2.5">
-                <p class="text-xs font-bold text-black uppercase">Market Card 1</p>
-                <img id="prevM1" src="" class="w-full h-32 object-cover rounded bg-gray-100" />
-                <input type="text" id="sM1Name" required placeholder="City Name" class="w-full border border-gray-300 rounded px-2.5 py-1.5 text-xs" />
-                <input type="text" id="sM1Sub" required placeholder="Subtitle" class="w-full border border-gray-300 rounded px-2.5 py-1.5 text-xs" />
-                <div class="flex gap-1.5">
-                  <input type="text" id="sM1Img" required oninput="document.getElementById('prevM1').src=this.value" class="flex-1 border border-gray-300 rounded px-2.5 py-1.5 text-xs" />
-                  <label class="bg-black text-white text-xs font-semibold px-2.5 py-1.5 rounded cursor-pointer shrink-0">
-                    Upload
-                    <input type="file" accept="image/*" class="hidden" onchange="uploadImageFile(this, 'sM1Img', 'prevM1')" />
-                  </label>
-                </div>
-              </div>
-
-              <!-- Market 2 -->
-              <div class="border border-gray-200 rounded-lg p-4 space-y-2.5">
-                <p class="text-xs font-bold text-black uppercase">Market Card 2</p>
-                <img id="prevM2" src="" class="w-full h-32 object-cover rounded bg-gray-100" />
-                <input type="text" id="sM2Name" required placeholder="City Name" class="w-full border border-gray-300 rounded px-2.5 py-1.5 text-xs" />
-                <input type="text" id="sM2Sub" required placeholder="Subtitle" class="w-full border border-gray-300 rounded px-2.5 py-1.5 text-xs" />
-                <div class="flex gap-1.5">
-                  <input type="text" id="sM2Img" required oninput="document.getElementById('prevM2').src=this.value" class="flex-1 border border-gray-300 rounded px-2.5 py-1.5 text-xs" />
-                  <label class="bg-black text-white text-xs font-semibold px-2.5 py-1.5 rounded cursor-pointer shrink-0">
-                    Upload
-                    <input type="file" accept="image/*" class="hidden" onchange="uploadImageFile(this, 'sM2Img', 'prevM2')" />
-                  </label>
-                </div>
-              </div>
-
-              <!-- Market 3 -->
-              <div class="border border-gray-200 rounded-lg p-4 space-y-2.5">
-                <p class="text-xs font-bold text-black uppercase">Market Card 3</p>
-                <img id="prevM3" src="" class="w-full h-32 object-cover rounded bg-gray-100" />
-                <input type="text" id="sM3Name" required placeholder="City Name" class="w-full border border-gray-300 rounded px-2.5 py-1.5 text-xs" />
-                <input type="text" id="sM3Sub" required placeholder="Subtitle" class="w-full border border-gray-300 rounded px-2.5 py-1.5 text-xs" />
-                <div class="flex gap-1.5">
-                  <input type="text" id="sM3Img" required oninput="document.getElementById('prevM3').src=this.value" class="flex-1 border border-gray-300 rounded px-2.5 py-1.5 text-xs" />
-                  <label class="bg-black text-white text-xs font-semibold px-2.5 py-1.5 rounded cursor-pointer shrink-0">
-                    Upload
-                    <input type="file" accept="image/*" class="hidden" onchange="uploadImageFile(this, 'sM3Img', 'prevM3')" />
-                  </label>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <button type="submit" id="saveMediaBtn" class="bg-black hover:bg-neutral-800 text-white font-bold px-8 py-3.5 rounded-lg text-xs uppercase tracking-widest transition">
-            Save Logo & All Website Images
+          <button type="submit" id="saveMediaBtn" class="bg-black hover:bg-neutral-800 text-white font-bold px-8 py-3 rounded-lg text-xs uppercase tracking-widest transition">
+            Save Logo & Banners
           </button>
         </form>
+
+        <!-- 4. Dynamic Explore Our Markets Manager -->
+        <div class="mt-10 pt-8 border-t border-gray-200">
+          <h3 class="text-base font-bold uppercase tracking-wider text-black mb-1">4. Explore Our Markets (Unlimited Cards & Filter Pills)</h3>
+          <p class="text-xs text-gray-500 mb-4">Adding a market here automatically creates both its photo card in "Explore Our Markets" and its filter button next to "Featured Developments".</p>
+
+          <form id="addMarketForm" class="grid grid-cols-1 md:grid-cols-4 gap-3 bg-gray-50 p-4 rounded-lg border border-gray-200 mb-6">
+            <input type="text" id="newMarketName" required placeholder="City Name (e.g., Madurai)" class="border border-gray-300 rounded px-3 py-2 text-xs bg-white" />
+            <input type="text" id="newMarketSub" required placeholder="Subtitle (e.g., Temple City Hub)" class="border border-gray-300 rounded px-3 py-2 text-xs bg-white" />
+            <div class="flex gap-1.5">
+              <input type="text" id="newMarketImg" required placeholder="Image URL or Upload" class="flex-1 border border-gray-300 rounded px-2.5 py-2 text-xs bg-white" />
+              <label class="bg-black text-white text-xs font-semibold px-3 py-2 rounded cursor-pointer shrink-0 flex items-center">
+                Upload
+                <input type="file" accept="image/*" class="hidden" onchange="uploadImageFile(this, 'newMarketImg')" />
+              </label>
+            </div>
+            <button type="submit" id="addMarketBtn" class="bg-black hover:bg-neutral-800 text-white font-bold py-2 rounded text-xs uppercase tracking-wider">
+              + Add Market Card
+            </button>
+          </form>
+
+          <div id="adminMarketsList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+        </div>
       </section>
 
       <!-- LEADS TAB -->
@@ -339,6 +311,7 @@
       document.getElementById('dashboardView').classList.remove('hidden');
       loadAdminProjects();
       loadSiteSettings();
+      loadAdminMarkets();
       loadAdminLeads();
     }
 
@@ -355,7 +328,6 @@
       document.getElementById('tabLeadsBtn').className = tab === 'leads' ? activeClass : inactiveClass;
     }
 
-    // Direct Image Upload Handler
     async function uploadImageFile(fileInput, targetInputId, previewImgId) {
       const file = fileInput.files[0];
       if (!file) return;
@@ -384,7 +356,7 @@
             targetInput.value = data.url;
             if (previewImgId) document.getElementById(previewImgId).src = data.url;
           } else {
-            alert('Upload failed: ' + (data.error || 'Make sure "site-media" bucket exists in Supabase Storage.'));
+            alert('Upload failed: ' + (data.error || 'Ensure "site-media" bucket exists in Supabase Storage.'));
             targetInput.value = oldVal;
           }
         } catch (err) {
@@ -408,26 +380,11 @@
           document.getElementById('headerLogo').style.display = 'block';
         }
 
-        document.getElementById('sHeroImage').value = s.hero_image;
-        document.getElementById('prevHero').src = s.hero_image;
+        document.getElementById('sHeroImage').value = s.hero_image || '';
+        document.getElementById('prevHero').src = s.hero_image || '';
 
-        document.getElementById('sStandardImage').value = s.standard_image;
-        document.getElementById('prevStandard').src = s.standard_image;
-
-        document.getElementById('sM1Name').value = s.market1_name;
-        document.getElementById('sM1Sub').value = s.market1_subtitle;
-        document.getElementById('sM1Img').value = s.market1_image;
-        document.getElementById('prevM1').src = s.market1_image;
-
-        document.getElementById('sM2Name').value = s.market2_name;
-        document.getElementById('sM2Sub').value = s.market2_subtitle;
-        document.getElementById('sM2Img').value = s.market2_image;
-        document.getElementById('prevM2').src = s.market2_image;
-
-        document.getElementById('sM3Name').value = s.market3_name;
-        document.getElementById('sM3Sub').value = s.market3_subtitle;
-        document.getElementById('sM3Img').value = s.market3_image;
-        document.getElementById('prevM3').src = s.market3_image;
+        document.getElementById('sStandardImage').value = s.standard_image || '';
+        document.getElementById('prevStandard').src = s.standard_image || '';
       } catch (err) {
         console.error(err);
       }
@@ -442,16 +399,7 @@
       const payload = {
         logo_url: document.getElementById('sLogoUrl').value.trim(),
         hero_image: document.getElementById('sHeroImage').value.trim(),
-        standard_image: document.getElementById('sStandardImage').value.trim(),
-        market1_name: document.getElementById('sM1Name').value.trim(),
-        market1_subtitle: document.getElementById('sM1Sub').value.trim(),
-        market1_image: document.getElementById('sM1Img').value.trim(),
-        market2_name: document.getElementById('sM2Name').value.trim(),
-        market2_subtitle: document.getElementById('sM2Sub').value.trim(),
-        market2_image: document.getElementById('sM2Img').value.trim(),
-        market3_name: document.getElementById('sM3Name').value.trim(),
-        market3_subtitle: document.getElementById('sM3Sub').value.trim(),
-        market3_image: document.getElementById('sM3Img').value.trim()
+        standard_image: document.getElementById('sStandardImage').value.trim()
       };
 
       try {
@@ -465,7 +413,7 @@
         });
 
         if (res.ok) {
-          alert('Logo and all website images updated successfully!');
+          alert('Logo & banners saved!');
           loadSiteSettings();
         } else {
           const errData = await res.json().catch(() => ({}));
@@ -475,9 +423,83 @@
         alert(`Network Error: ${err.message}`);
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Save Logo & All Website Images';
+        btn.textContent = 'Save Logo & Banners';
       }
     });
+
+    async function loadAdminMarkets() {
+      const list = document.getElementById('adminMarketsList');
+      try {
+        const res = await fetch('/api/markets');
+        if (!res.ok) return;
+        const markets = await res.json();
+
+        if (!markets.length) {
+          list.innerHTML = '<p class="col-span-full text-xs text-gray-500">No market cards added yet.</p>';
+          return;
+        }
+
+        list.innerHTML = markets.map(m => `
+          <div class="border border-gray-200 rounded-lg overflow-hidden bg-white shadow-xs">
+            <img src="${m.image_url}" class="w-full h-32 object-cover" />
+            <div class="p-3 flex items-center justify-between">
+              <div>
+                <p class="font-bold text-sm text-black">${m.name}</p>
+                <p class="text-[11px] text-gray-500">${m.subtitle}</p>
+              </div>
+              <button onclick="deleteMarket('${m.id}')" class="px-2.5 py-1 bg-red-50 hover:bg-red-100 text-red-600 rounded text-xs font-semibold">
+                Delete
+              </button>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    document.getElementById('addMarketForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('addMarketBtn');
+      btn.disabled = true;
+      btn.textContent = 'Adding...';
+
+      try {
+        const res = await fetch('/api/admin/markets', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-admin-password': adminPass
+          },
+          body: JSON.stringify({
+            name: document.getElementById('newMarketName').value.trim(),
+            subtitle: document.getElementById('newMarketSub').value.trim(),
+            image_url: document.getElementById('newMarketImg').value.trim()
+          })
+        });
+        if (res.ok) {
+          e.target.reset();
+          loadAdminMarkets();
+        } else {
+          const errData = await res.json().catch(() => ({}));
+          alert(`Error (${res.status}): ${errData.error || res.statusText}`);
+        }
+      } catch (err) {
+        alert(`Network Error: ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '+ Add Market Card';
+      }
+    });
+
+    async function deleteMarket(id) {
+      if (!confirm('Delete this market card?')) return;
+      const res = await fetch(`/api/admin/markets/${id}`, {
+        method: 'DELETE',
+        headers: { 'x-admin-password': adminPass }
+      });
+      if (res.ok) loadAdminMarkets();
+    }
 
     async function loadAdminProjects() {
       const container = document.getElementById('adminProjectsList');
