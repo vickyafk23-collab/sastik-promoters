@@ -7,7 +7,6 @@ const { createClient } = require('@supabase/supabase-js');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Initialize Supabase (Use Service Role Key in backend so RLS never blocks admin edits)
 const supabase = createClient(
   process.env.SUPABASE_URL,
   process.env.SUPABASE_SERVICE_KEY
@@ -16,10 +15,9 @@ const supabase = createClient(
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'sastik2026';
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '15mb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Middleware to protect Admin routes
 function requireAdmin(req, res, next) {
   const token = req.headers['x-admin-password'];
   if (!token || token !== ADMIN_PASSWORD) {
@@ -30,7 +28,6 @@ function requireAdmin(req, res, next) {
 
 // ==================== PUBLIC ROUTES ====================
 
-// Get all projects (supports optional query filters)
 app.get('/api/projects', async (req, res) => {
   try {
     const { location, type, status } = req.query;
@@ -57,7 +54,21 @@ app.get('/api/projects', async (req, res) => {
   }
 });
 
-// Submit a new customer enquiry / lead
+app.get('/api/settings', async (req, res) => {
+  try {
+    const { data, error } = await supabase
+      .from('site_settings')
+      .select('*')
+      .eq('id', 1)
+      .single();
+
+    if (error) throw error;
+    res.json(data);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 app.post('/api/leads', async (req, res) => {
   try {
     const { name, phone, email, project_interest, message } = req.body;
@@ -79,7 +90,6 @@ app.post('/api/leads', async (req, res) => {
 
 // ==================== ADMIN ROUTES ====================
 
-// Verify Admin Login
 app.post('/api/admin/login', (req, res) => {
   const { password } = req.body;
   if (password === ADMIN_PASSWORD) {
@@ -88,13 +98,52 @@ app.post('/api/admin/login', (req, res) => {
   return res.status(401).json({ error: 'Incorrect password' });
 });
 
-// Create a new project
+// Direct Image Upload to Supabase Storage
+app.post('/api/admin/upload', requireAdmin, async (req, res) => {
+  try {
+    const { fileName, fileData, contentType } = req.body;
+    if (!fileData) return res.status(400).json({ error: 'No image data provided' });
+
+    const base64Data = fileData.replace(/^data:image\/\w+;base64,/, '');
+    const buffer = Buffer.from(base64Data, 'base64');
+    const safeName = `${Date.now()}-${(fileName || 'image.png').replace(/[^a-zA-Z0-9.-]/g, '_')}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from('site-media')
+      .upload(safeName, buffer, {
+        contentType: contentType || 'image/png',
+        upsert: true
+      });
+
+    if (uploadError) throw uploadError;
+
+    const { data } = supabase.storage.from('site-media').getPublicUrl(safeName);
+    res.json({ url: data.publicUrl });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.put('/api/admin/settings', requireAdmin, async (req, res) => {
+  try {
+    const payload = { ...req.body, id: 1, updated_at: new Date().toISOString() };
+    const { data, error } = await supabase
+      .from('site_settings')
+      .upsert([payload])
+      .select();
+
+    if (error) throw error;
+    res.json(data[0]);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 app.post('/api/admin/projects', requireAdmin, async (req, res) => {
   try {
-    const payload = req.body;
     const { data, error } = await supabase
       .from('projects')
-      .insert([payload])
+      .insert([req.body])
       .select();
 
     if (error) throw error;
@@ -104,14 +153,12 @@ app.post('/api/admin/projects', requireAdmin, async (req, res) => {
   }
 });
 
-// Update an existing project
 app.put('/api/admin/projects/:id', requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
-    const payload = req.body;
     const { data, error } = await supabase
       .from('projects')
-      .update(payload)
+      .update(req.body)
       .eq('id', id)
       .select();
 
@@ -122,7 +169,6 @@ app.put('/api/admin/projects/:id', requireAdmin, async (req, res) => {
   }
 });
 
-// Delete a project
 app.delete('/api/admin/projects/:id', requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
@@ -138,7 +184,6 @@ app.delete('/api/admin/projects/:id', requireAdmin, async (req, res) => {
   }
 });
 
-// Get all leads
 app.get('/api/admin/leads', requireAdmin, async (req, res) => {
   try {
     const { data, error } = await supabase
@@ -153,7 +198,6 @@ app.get('/api/admin/leads', requireAdmin, async (req, res) => {
   }
 });
 
-// Update lead status
 app.patch('/api/admin/leads/:id', requireAdmin, async (req, res) => {
   try {
     const { id } = req.params;
@@ -171,7 +215,6 @@ app.patch('/api/admin/leads/:id', requireAdmin, async (req, res) => {
   }
 });
 
-// Serve Admin page cleanly at /admin
 app.get('/admin', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'admin.html'));
 });
