@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sastik Promoters and Builders | Luxury Homes, Villas & Plots</title>
-  <link rel="icon" type="image/png" href="/logo.png" />
+  <link id="siteFavicon" rel="icon" type="image/png" href="/logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -30,9 +30,9 @@
   <!-- Compass-Style Ultra-Clean Top Header -->
   <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-neutral-200">
     <div class="max-w-[1440px] mx-auto px-5 sm:px-10 h-20 flex items-center justify-between">
-      <!-- Brand Wordmark -->
+      <!-- Brand Logo & Wordmark -->
       <a href="#" class="flex items-center gap-3">
-        <img src="/logo.png" alt="Sastik" class="h-8 w-auto object-contain" onerror="this.style.display='none'" />
+        <img id="siteLogoImg" src="/logo.png" alt="Sastik Promoters and Builders" class="h-10 w-auto object-contain" onerror="this.style.display='none'" />
         <div class="flex flex-col">
           <span class="text-xl font-bold tracking-[0.26em] text-black uppercase leading-none">SASTIK</span>
           <span class="text-[9px] font-medium tracking-[0.3em] text-neutral-500 uppercase mt-1">Promoters & Builders</span>
@@ -49,7 +49,7 @@
         <a href="#concierge" class="hover:text-neutral-500 transition">The Sastik Standard</a>
       </nav>
 
-      <!-- Right Actions -->
+      <!-- Right Actions (Public Only) -->
       <div class="flex items-center gap-6">
         <button onclick="openEnquiryModal('Private Consultation')" class="bg-black hover:bg-neutral-800 text-white text-xs font-semibold tracking-wider px-5 py-2.5 rounded-full transition">
           Schedule Visit
@@ -61,6 +61,7 @@
   <!-- Compass Signature Full-Bleed Architectural Hero -->
   <section class="relative h-[620px] md:h-[700px] bg-black flex items-center justify-center overflow-hidden">
     <img
+      id="heroBannerImg"
       src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=85"
       alt="Modern Luxury Residence"
       class="absolute inset-0 w-full h-full object-cover opacity-70"
@@ -137,7 +138,7 @@
     </div>
   </section>
 
-  <!-- Featured Exclusives (Dynamic Supabase Projects Grid) -->
+  <!-- Featured Exclusives (Dynamic Supabase Projects + Dynamic Market Filter Pills) -->
   <section id="projects" class="max-w-[1440px] mx-auto px-5 sm:px-10 py-20">
     <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-neutral-200 pb-6 mb-10 gap-4">
       <div>
@@ -145,42 +146,31 @@
         <h2 class="font-compass-serif text-3xl md:text-4xl font-normal text-black mt-1">Featured Developments</h2>
       </div>
 
-      <!-- Minimalist City Filter Pills -->
-      <div class="flex flex-wrap gap-2">
+      <!-- Dynamic Market Filter Pills -->
+      <div id="marketFilterPills" class="flex flex-wrap gap-2">
         <button onclick="filterByCity('', this)" class="city-pill px-4 py-1.5 rounded-full text-xs font-medium bg-black text-white transition">
           All Markets
-        </button>
-        <button onclick="filterByCity('Chennai', this)" class="city-pill px-4 py-1.5 rounded-full text-xs font-medium border border-neutral-300 text-neutral-700 hover:border-black hover:text-black transition">
-          Chennai
-        </button>
-        <button onclick="filterByCity('Trichy', this)" class="city-pill px-4 py-1.5 rounded-full text-xs font-medium border border-neutral-300 text-neutral-700 hover:border-black hover:text-black transition">
-          Trichy
-        </button>
-        <button onclick="filterByCity('Coimbatore', this)" class="city-pill px-4 py-1.5 rounded-full text-xs font-medium border border-neutral-300 text-neutral-700 hover:border-black hover:text-black transition">
-          Coimbatore
         </button>
       </div>
     </div>
 
-    <!-- Projects Grid -->
     <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
       <p class="col-span-full text-center text-neutral-400 text-sm py-12">Loading exclusives...</p>
     </div>
   </section>
 
-  <!-- Compass-Style Split Editorial Feature ("Sastik Concierge / Standard") -->
+  <!-- Compass-Style Split Editorial Feature ("The Sastik Standard") -->
   <section id="concierge" class="border-y border-neutral-200 bg-neutral-50">
     <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-2">
-      <!-- Left Editorial Photo -->
       <div class="relative min-h-[420px] lg:min-h-[580px] overflow-hidden">
         <img
+          id="standardSectionImg"
           src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"
           alt="Architectural Interior"
           class="w-full h-full object-cover"
         />
       </div>
 
-      <!-- Right Editorial Copy -->
       <div class="p-10 sm:p-16 lg:p-24 flex flex-col justify-center">
         <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-neutral-400">The Sastik Standard</p>
         <h2 class="font-compass-serif text-3xl sm:text-4xl md:text-5xl font-normal text-black mt-3 leading-[1.15]">
@@ -214,7 +204,7 @@
     </div>
   </section>
 
-  <!-- Compass-Style "Explore Neighborhoods" Photographic Cards -->
+  <!-- Explore Our Markets (Dynamic Grid Managed from Admin) -->
   <section id="neighborhoods" class="max-w-[1440px] mx-auto px-5 sm:px-10 py-24">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10">
       <div>
@@ -224,40 +214,7 @@
       <p class="text-xs text-neutral-500 mt-2 sm:mt-0">Click a market to filter available properties</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-      <!-- Market 1 -->
-      <div onclick="selectMarketCard('Chennai')" class="group relative h-96 overflow-hidden cursor-pointer zoom-frame bg-black">
-        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1000&q=85" alt="Chennai" class="w-full h-full object-cover opacity-80" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
-        <div class="absolute bottom-7 left-7 right-7 text-white">
-          <p class="text-[10px] uppercase tracking-[0.25em] text-white/75">IT & Coastal Corridor</p>
-          <h3 class="font-compass-serif text-3xl mt-1">Chennai</h3>
-          <p class="text-xs text-white/80 mt-2 group-hover:underline">View Properties →</p>
-        </div>
-      </div>
-
-      <!-- Market 2 -->
-      <div onclick="selectMarketCard('Trichy')" class="group relative h-96 overflow-hidden cursor-pointer zoom-frame bg-black">
-        <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1000&q=85" alt="Trichy" class="w-full h-full object-cover opacity-80" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
-        <div class="absolute bottom-7 left-7 right-7 text-white">
-          <p class="text-[10px] uppercase tracking-[0.25em] text-white/75">Heart of Tamil Nadu</p>
-          <h3 class="font-compass-serif text-3xl mt-1">Tiruchirappalli</h3>
-          <p class="text-xs text-white/80 mt-2 group-hover:underline">View Properties →</p>
-        </div>
-      </div>
-
-      <!-- Market 3 -->
-      <div onclick="selectMarketCard('Coimbatore')" class="group relative h-96 overflow-hidden cursor-pointer zoom-frame bg-black">
-        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=85" alt="Coimbatore" class="w-full h-full object-cover opacity-80" />
-        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
-        <div class="absolute bottom-7 left-7 right-7 text-white">
-          <p class="text-[10px] uppercase tracking-[0.25em] text-white/75">Smart Industrial Hub</p>
-          <h3 class="font-compass-serif text-3xl mt-1">Coimbatore</h3>
-          <p class="text-xs text-white/80 mt-2 group-hover:underline">View Properties →</p>
-        </div>
-      </div>
-    </div>
+    <div id="marketsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
   </section>
 
   <!-- Private Consultation / Schedule Site Visit -->
@@ -337,6 +294,7 @@
         <ul class="space-y-2.5">
           <li><a href="#concierge" class="hover:text-white transition">The Sastik Standard</a></li>
           <li><a href="#neighborhoods" class="hover:text-white transition">Markets</a></li>
+          <li><a href="#contact" class="hover:text-white transition">Schedule Site Visit</a></li>
         </ul>
       </div>
       <div>
@@ -395,10 +353,66 @@
   </div>
 
   <script>
-    // Replace with your business WhatsApp number (with 91, no + or spaces)
-    const WHATSAPP_NUMBER = '919843372926';
-
+    const WHATSAPP_NUMBER = '919876543210';
     let activeProjectInterest = 'General Inquiry';
+
+    // Load Logo, Hero Banner & Standard Image
+    async function loadSiteMedia() {
+      try {
+        const res = await fetch('/api/settings');
+        if (!res.ok) return;
+        const s = await res.json();
+
+        if (s.logo_url) {
+          const logoEl = document.getElementById('siteLogoImg');
+          logoEl.src = s.logo_url;
+          logoEl.style.display = 'block';
+          document.getElementById('siteFavicon').href = s.logo_url;
+        }
+        if (s.hero_image) document.getElementById('heroBannerImg').src = s.hero_image;
+        if (s.standard_image) document.getElementById('standardSectionImg').src = s.standard_image;
+      } catch (err) {
+        console.error('Error loading site media:', err);
+      }
+    }
+
+    // Load Dynamic Markets (Both Filter Pills & Explore Our Markets Cards)
+    async function loadMarkets() {
+      try {
+        const res = await fetch('/api/markets');
+        if (!res.ok) return;
+        const markets = await res.json();
+
+        // 1. Update Filter Pills next to "Featured Developments"
+        const pillsContainer = document.getElementById('marketFilterPills');
+        pillsContainer.innerHTML = `
+          <button onclick="filterByCity('', this)" class="city-pill px-4 py-1.5 rounded-full text-xs font-medium bg-black text-white transition">
+            All Markets
+          </button>
+          ${markets.map(m => `
+            <button onclick="filterByCity('${m.name.replace(/'/g, "\\'")}', this)" class="city-pill px-4 py-1.5 rounded-full text-xs font-medium border border-neutral-300 text-neutral-700 hover:border-black hover:text-black transition">
+              ${m.name}
+            </button>
+          `).join('')}
+        `;
+
+        // 2. Update "Explore Our Markets" Photo Grid
+        const grid = document.getElementById('marketsGrid');
+        grid.innerHTML = markets.map(m => `
+          <div onclick="selectMarketCard('${m.name.replace(/'/g, "\\'")}')" class="group relative h-96 overflow-hidden cursor-pointer zoom-frame bg-black">
+            <img src="${m.image_url}" alt="${m.name}" class="w-full h-full object-cover opacity-80" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-7 left-7 right-7 text-white">
+              <p class="text-[10px] uppercase tracking-[0.25em] text-white/75">${m.subtitle}</p>
+              <h3 class="font-compass-serif text-3xl mt-1">${m.name}</h3>
+              <p class="text-xs text-white/80 mt-2 group-hover:underline">View Properties →</p>
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        console.error('Error loading markets:', err);
+      }
+    }
 
     function setSearchTab(type, btn) {
       document.querySelectorAll('.compass-tab').forEach(b => {
@@ -457,7 +471,6 @@
         grid.innerHTML = projects.map(p => `
           <article class="group flex flex-col justify-between zoom-frame">
             <div>
-              <!-- Clean Editorial Image Frame -->
               <div class="relative aspect-[4/3] bg-neutral-100 overflow-hidden">
                 <img src="${p.image_url}" alt="${p.title}" class="w-full h-full object-cover" />
                 <div class="absolute top-3.5 left-3.5">
@@ -467,7 +480,6 @@
                 </div>
               </div>
 
-              <!-- Compass Listing Typography -->
               <div class="pt-4">
                 <div class="flex items-baseline justify-between gap-2">
                   <p class="text-lg font-bold text-black tracking-tight">${p.price}</p>
@@ -485,7 +497,6 @@
               </div>
             </div>
 
-            <!-- Action Footer -->
             <div class="mt-5 pt-4 border-t border-neutral-200 flex items-center justify-between gap-3">
               <button
                 onclick="openEnquiryModal('${p.title.replace(/'/g, "\\'")}')"
@@ -567,6 +578,8 @@
       });
     });
 
+    loadSiteMedia();
+    loadMarkets();
     fetchProjects();
   </script>
 </body>
