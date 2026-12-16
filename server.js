@@ -69,6 +69,20 @@ app.get('/api/settings', async (req, res) => {
   }
 });
 
+app.get('/api/markets', async (req, res) => {
+  try {
+    const { data, error } = await supabase
+      .from('markets')
+      .select('*')
+      .order('created_at', { ascending: true });
+
+    if (error) throw error;
+    res.json(data);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 app.post('/api/leads', async (req, res) => {
   try {
     const { name, phone, email, project_interest, message } = req.body;
@@ -98,7 +112,6 @@ app.post('/api/admin/login', (req, res) => {
   return res.status(401).json({ error: 'Incorrect password' });
 });
 
-// Direct Image Upload to Supabase Storage
 app.post('/api/admin/upload', requireAdmin, async (req, res) => {
   try {
     const { fileName, fileData, contentType } = req.body;
@@ -134,6 +147,34 @@ app.put('/api/admin/settings', requireAdmin, async (req, res) => {
 
     if (error) throw error;
     res.json(data[0]);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/admin/markets', requireAdmin, async (req, res) => {
+  try {
+    const { data, error } = await supabase
+      .from('markets')
+      .insert([req.body])
+      .select();
+
+    if (error) throw error;
+    res.status(201).json(data[0]);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.delete('/api/admin/markets/:id', requireAdmin, async (req, res) => {
+  try {
+    const { error } = await supabase
+      .from('markets')
+      .delete()
+      .eq('id', req.params.id);
+
+    if (error) throw error;
+    res.json({ success: true });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
